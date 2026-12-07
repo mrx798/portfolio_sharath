@@ -52,6 +52,8 @@ export default function Resume() {
     gsap.to(e.currentTarget, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
   };
 
+  const resumeUrl = `${import.meta.env.BASE_URL}resume/I%20Sharath%20resume.pdf`;
+
   return (
     <section ref={sectionRef} className="resume section">
       <div className="container resume__content">
@@ -64,7 +66,7 @@ export default function Resume() {
 
         <div className="resume__actions resume__reveal">
           <a
-            href="/resume/I%20Sharath%20resume.pdf"
+            href={resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="magnetic-btn"
@@ -76,7 +78,7 @@ export default function Resume() {
           </a>
 
           <a
-            href="/resume/I%20Sharath%20resume.pdf"
+            href={resumeUrl}
             download="Sharath_I_Resume.pdf"
             className="magnetic-btn magnetic-btn--outline"
             onMouseMove={handleMouseMove}
