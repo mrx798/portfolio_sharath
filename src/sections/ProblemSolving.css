@@ -1,0 +1,213 @@
+/* ── Problem Solving Section ── */
+.problem-solving {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--color-bg-elevated);
+  overflow: hidden;
+  padding: var(--space-4xl) 0;
+}
+
+.problem-solving__bg-text {
+  position: absolute;
+  font-size: clamp(15rem, 25vw, 35rem);
+  font-weight: 700;
+  color: var(--color-text);
+  opacity: 0.02;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.problem-solving__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xl);
+}
+
+.problem-solving__title {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+/* Visualization */
+.problem-solving__viz {
+  width: 100%;
+  max-width: 700px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.problem-solving__viz-header {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.problem-solving__array {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+}
+
+.problem-solving__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  position: relative;
+}
+
+.problem-solving__cell-value {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  border: 2px solid var(--color-border);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  transition: all 0.3s ease;
+}
+
+.problem-solving__cell.is-active .problem-solving__cell-value {
+  border-color: var(--color-accent);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.problem-solving__cell.is-found .problem-solving__cell-value {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  transform: scale(1.15);
+  box-shadow: 0 0 30px var(--color-accent-dim);
+}
+
+.problem-solving__cell-index {
+  font-size: 0.65rem;
+  color: var(--color-text-subtle);
+}
+
+.problem-solving__cell-label {
+  position: absolute;
+  bottom: -28px;
+  font-size: 0.6rem;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  animation: cellLabelPop 0.3s ease;
+}
+
+.problem-solving__cell-label.is-found {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+@keyframes cellLabelPop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.problem-solving__steps {
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+  letter-spacing: 0.08em;
+}
+
+.problem-solving__step {
+  transition: color 0.3s ease;
+}
+
+.problem-solving__step.is-active {
+  color: var(--color-text);
+}
+
+/* Stats */
+.problem-solving__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 900px;
+}
+
+.problem-solving__stat {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+}
+
+.problem-solving__stat-value {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.problem-solving__stat-value svg {
+  color: var(--color-accent);
+}
+
+.problem-solving__stat-label {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  color: var(--color-text);
+}
+
+.problem-solving__stat-source {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .problem-solving__title {
+    font-size: var(--text-2xl);
+  }
+
+  .problem-solving__array {
+    gap: var(--space-sm);
+  }
+
+  .problem-solving__cell-value {
+    width: 48px;
+    height: 48px;
+    font-size: var(--text-lg);
+  }
+
+  .problem-solving__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .problem-solving__steps {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+}

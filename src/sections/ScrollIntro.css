@@ -1,0 +1,51 @@
+/* ── Scroll Intro ── */
+.scroll-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.scroll-intro__label {
+  position: absolute;
+  top: var(--space-xl);
+  left: var(--container-padding);
+}
+
+.scroll-intro__words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  perspective: 800px;
+}
+
+.scroll-intro__word {
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  text-align: center;
+  will-change: transform, opacity, filter, clip-path;
+  line-height: 1.1;
+}
+
+.scroll-intro__accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-dim), transparent);
+}
+
+@media (max-width: 768px) {
+  .scroll-intro__word {
+    font-size: var(--text-3xl);
+    letter-spacing: 0.02em;
+  }
+}

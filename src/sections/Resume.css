@@ -1,0 +1,43 @@
+/* ── Resume Section ── */
+.resume {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg-elevated);
+}
+
+.resume__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xl);
+}
+
+.resume__heading {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.resume__actions {
+  display: flex;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .resume__heading {
+    font-size: var(--text-2xl);
+  }
+
+  .resume__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .resume__actions .magnetic-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

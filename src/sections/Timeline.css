@@ -1,0 +1,150 @@
+/* ── Timeline Section ── */
+.timeline {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.timeline__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-3xl);
+}
+
+.timeline__heading {
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Track */
+.timeline__track {
+  position: relative;
+  padding: var(--space-xl) 0;
+}
+
+.timeline__line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-accent), var(--color-border));
+  transform-origin: top;
+  transform: translateX(-50%);
+}
+
+/* Nodes */
+.timeline__node {
+  position: relative;
+  width: 50%;
+  padding: var(--space-md) var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+.timeline__node--left {
+  text-align: right;
+  padding-right: var(--space-3xl);
+}
+
+.timeline__node--right {
+  margin-left: 50%;
+  padding-left: var(--space-3xl);
+}
+
+.timeline__node-dot {
+  position: absolute;
+  top: var(--space-xl);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.timeline__node--left .timeline__node-dot {
+  right: -6px;
+}
+
+.timeline__node--right .timeline__node-dot {
+  left: -6px;
+}
+
+.timeline__node-content {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.timeline__node-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.timeline__node-year {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+
+.timeline__node-type {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid;
+  opacity: 0.7;
+}
+
+.timeline__node-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.timeline__node-org {
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+}
+
+.timeline__node-detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .timeline__line {
+    left: 20px;
+  }
+
+  .timeline__node {
+    width: 100%;
+    padding-left: 50px;
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .timeline__node--left {
+    text-align: left;
+    padding-right: 0;
+    padding-left: 50px;
+  }
+
+  .timeline__node--right {
+    margin-left: 0;
+    padding-left: 50px;
+  }
+
+  .timeline__node-dot {
+    left: 14px !important;
+    right: auto !important;
+  }
+
+  .timeline__heading {
+    font-size: var(--text-3xl);
+  }
+}
